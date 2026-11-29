@@ -1,0 +1,24 @@
+[package]
+name = "ujxl"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "BSD-3-Clause"
+description = "A native Rust JPEG XL encoder"
+
+[features]
+default = ["parallel"]
+parallel = ["dep:rayon"]
+
+[dependencies]
+rayon = { version = "1.10", optional = true }
+wide = "0.7.33"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+
+[[bin]]
+name = "ujxl"
+path = "src/bin/ujxl.rs"
